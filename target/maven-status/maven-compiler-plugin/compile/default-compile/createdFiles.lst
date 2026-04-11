@@ -1,2 +1,5 @@
 com/example/test1/HelloController.class
+com/example/test1/HelloController$HelloRequest.class
+com/example/test1/SecurityConfig.class
 com/example/test1/Test1Application.class
+com/example/test1/SecurityConfig$SecurityHeadersFilter.class
