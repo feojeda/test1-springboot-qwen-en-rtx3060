@@ -1,9 +1,10 @@
 .app-container {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
   min-height: 100vh;
   padding: 20px;
+  gap: 40px;
 }
 
 .card {
@@ -11,7 +12,7 @@
   border-radius: 12px;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
   padding: 40px;
-  max-width: 400px;
+  max-width: 600px;
   width: 100%;
   text-align: center;
 }
@@ -59,4 +60,19 @@
   margin-top: 20px;
   font-size: 18px;
   font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 10px;
+    gap: 20px;
+  }
+
+  .card {
+    padding: 25px;
+  }
+
+  .card h1 {
+    font-size: 20px;
+  }
 }

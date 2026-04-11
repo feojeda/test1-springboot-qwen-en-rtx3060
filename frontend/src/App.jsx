@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { hello } from './services/api';
+import ClienteForm from './components/ClienteForm';
 import './App.css';
 
 function App() {
@@ -31,6 +32,11 @@ function App() {
         {error && <p className="error">{error}</p>}
         
         {result && <p className="response">{result}</p>}
+      </div>
+
+      <div className="card">
+        <h1>Crear Cliente</h1>
+        <ClienteForm />
       </div>
     </div>
   );
