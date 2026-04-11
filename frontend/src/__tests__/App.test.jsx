@@ -1,7 +1,7 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import App from '@/App';
+import App from '../App';
 
-jest.mock('@/services/api', () => ({
+jest.mock('../services/api', () => ({
   hello: jest.fn()
 }));
 

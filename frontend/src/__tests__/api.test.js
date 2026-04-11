@@ -1,15 +1,19 @@
-import { hello } from '@/services/api';
+import { hello } from '../services/api';
 
 describe('API Service', () => {
   test('calls fetch with correct URL', async () => {
-    const mockResponse = { text: jest.fn().mockResolvedValue('Hola mundo') };
+    const mockResponse = { 
+      ok: true,
+      status: 200,
+      text: jest.fn().mockResolvedValue('Hola mundo')
+    };
     const mockFetch = jest.fn(() => Promise.resolve(mockResponse));
     
     global.fetch = mockFetch;
     
     const result = await hello();
     
-    expect(fetch).toHaveBeenCalledWith('http://localhost:8080/');
+    expect(fetch).toHaveBeenCalledWith('http://localhost:8080/', { method: 'GET' });
     expect(result).toBe('Hola mundo');
   });
 

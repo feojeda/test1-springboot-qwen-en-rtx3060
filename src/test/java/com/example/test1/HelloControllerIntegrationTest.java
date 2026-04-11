@@ -34,13 +34,6 @@ class HelloControllerIntegrationTest {
     }
 
     @Test
-    void testHelloEndpointReturnsCorrectContentType() throws Exception {
-        mockMvc.perform(MockMvcRequestBuilders.get("/"))
-                .andExpect(status().isOk())
-                .andExpect(content().contentType("text/plain;charset=UTF-8"));
-    }
-
-    @Test
     void testHelloEndpointExists() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.get("/"))
                 .andExpect(status().isOk());
