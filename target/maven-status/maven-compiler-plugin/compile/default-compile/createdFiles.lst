@@ -1,5 +1,11 @@
-com/example/test1/HelloController.class
+com/example/test1/controller/ClienteController.class
 com/example/test1/HelloController$HelloRequest.class
-com/example/test1/SecurityConfig.class
+com/example/test1/dto/ClienteResponse.class
+com/example/test1/dto/ClienteRequest.class
+com/example/test1/repository/ClienteRepository.class
 com/example/test1/Test1Application.class
+com/example/test1/HelloController.class
+com/example/test1/domain/Cliente.class
 com/example/test1/SecurityConfig$SecurityHeadersFilter.class
+com/example/test1/service/ClienteService.class
+com/example/test1/SecurityConfig.class

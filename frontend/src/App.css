@@ -1,78 +1,44 @@
-.app-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100vh;
-  padding: 20px;
-  gap: 40px;
-}
-
-.card {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
-  padding: 40px;
-  max-width: 600px;
-  width: 100%;
-  text-align: center;
-}
-
-.card h1 {
-  margin: 0 0 30px 0;
-  color: #333;
-  font-size: 24px;
-}
-
-.button {
+body {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  min-height: 100vh;
+}
+
+/* Override Bootstrap for custom gradients */
+.bg-gradient-custom {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+
+/* Card hover effects */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+/* Button styles */
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
   border: none;
-  padding: 15px 40px;
-  font-size: 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.button:hover:not(:disabled) {
+.btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4) !important;
 }
 
-.button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-.error {
-  color: #e74c3c;
-  background: #fdeaea;
-  padding: 15px;
-  border-radius: 8px;
-  margin-top: 20px;
-}
-
-.response {
-  color: #27ae60;
-  background: #e8f8f0;
-  padding: 20px;
-  border-radius: 8px;
-  margin-top: 20px;
-  font-size: 18px;
-  font-weight: 500;
-}
-
+/* Responsive adjustments */
 @media (max-width: 768px) {
-  .app-container {
-    padding: 10px;
-    gap: 20px;
+  .container-fluid {
+    padding: 10px !important;
   }
-
+  
   .card {
-    padding: 25px;
+    padding: 1.5rem !important;
   }
-
-  .card h1 {
-    font-size: 20px;
+  
+  .h1 {
+    font-size: 1.75rem !important;
   }
 }
