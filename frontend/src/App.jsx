@@ -1,63 +1,31 @@
-import React, { useState } from 'react';
-import { hello } from './services/api';
-import ClienteForm from './components/ClienteForm';
-import ClientesList from './components/ClientesList';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Sidebar from './components/layout/Sidebar';
+import HomePage from './components/pages/HomePage';
+import ClientsPage from './components/pages/ClientsPage';
+import CreateClientPage from './components/pages/CreateClientPage';
+import ListClientsPage from './components/pages/ListClientsPage';
+import EditClientPage from './components/pages/EditClientPage';
+import APIPage from './components/pages/APIPage';
 import './App.css';
 
 function App() {
-  const [result, setResult] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-
-  const handleClick = async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const data = await hello();
-      setResult(data);
-    } catch (err) {
-      setError(`Error: ${err.message}`);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <div className="container-fluid py-4 bg-gradient-custom">
-      <div className="row justify-content-center g-4">
-        <div className="col-lg-8">
-          <div className="card shadow-lg border-0">
-            <div className="card-body text-center py-5">
-              <h1 className="mb-4">Spring Boot API</h1>
-              <button className="btn btn-primary btn-lg w-100" onClick={handleClick} disabled={loading}>
-                {loading ? 'Cargando...' : 'Obtener Respuesta'}
-              </button>
-              <br />
-              {error && <div className="alert alert-danger">{error}</div>}
-              {result && <p className="lead text-success">{result}</p>}
-            </div>
-          </div>
-        </div>
-
-        <div className="col-lg-8">
-          <div className="card shadow-lg border-0">
-            <div className="card-body text-center py-5">
-              <h1 className="mb-4">Crear Cliente</h1>
-              <ClienteForm />
-            </div>
-          </div>
-        </div>
-
-        <div className="col-lg-12">
-          <div className="card shadow-lg border-0">
-            <div className="card-body">
-              <h1 className="mb-4">Listado de Clientes</h1>
-              <ClientesList />
-            </div>
-          </div>
-        </div>
+    <Router>
+      <div className="app-container">
+        <Sidebar />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/clientes" element={<Navigate to="/clientes/create" replace />} />
+            <Route path="/clientes/create" element={<CreateClientPage />} />
+            <Route path="/clientes/list" element={<ListClientsPage />} />
+            <Route path="/clientes/edit/:id" element={<EditClientPage />} />
+            <Route path="/api-docs" element={<APIPage />} />
+          </Routes>
+        </main>
       </div>
-    </div>
+    </Router>
   );
 }
 

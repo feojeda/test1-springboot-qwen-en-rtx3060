@@ -3,6 +3,7 @@
 /Users/franciscoojeda/test1/src/main/java/com/example/test1/domain/Cliente.java
 /Users/franciscoojeda/test1/src/main/java/com/example/test1/dto/ClienteResponse.java
 /Users/franciscoojeda/test1/src/main/java/com/example/test1/SecurityConfig.java
+/Users/franciscoojeda/test1/src/main/java/com/example/test1/config/GlobalExceptionHandler.java
 /Users/franciscoojeda/test1/src/main/java/com/example/test1/controller/ClienteController.java
 /Users/franciscoojeda/test1/src/main/java/com/example/test1/HelloController.java
 /Users/franciscoojeda/test1/src/main/java/com/example/test1/repository/ClienteRepository.java

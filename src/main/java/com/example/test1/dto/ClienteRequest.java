@@ -13,8 +13,8 @@ public class ClienteRequest {
     private String direccion;
 
     @NotNull(message = "La edad es requerida")
-    @Min(value = 0, message = "La edad no puede ser negativa")
-    @Max(value = 150, message = "La edad no puede exceder 150 años")
+    @Min(value = 0, message = "La edad no puede ser menor a 0")
+    @Max(value = 120, message = "La edad no puede exceder 120 años")
     private Integer edad;
 
     // Getters and Setters

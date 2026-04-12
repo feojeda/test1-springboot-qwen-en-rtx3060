@@ -5,6 +5,7 @@ function ClientesList() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
+  const [deleteId, setDeleteId] = useState(null);
 
   useEffect(() => {
     fetchClientes();
@@ -29,8 +30,6 @@ function ClientesList() {
   };
 
   const handleDelete = async (id) => {
-    if (!window.confirm('¿Estás seguro de eliminar este cliente?')) return;
-    
     try {
       const response = await fetch(`http://localhost:8080/api/clientes/${id}`, {
         method: 'DELETE'
@@ -38,6 +37,9 @@ function ClientesList() {
       
       if (response.ok) {
         setClientes(clientes.filter(c => c.id !== id));
+        if (deleteId === id) {
+          setDeleteId(null);
+        }
       } else {
         throw new Error('Error al eliminar cliente');
       }
@@ -46,103 +48,103 @@ function ClientesList() {
     }
   };
 
+  const confirmDelete = (id) => {
+    setDeleteId(id);
+  };
+
+  const cancelDelete = () => {
+    setDeleteId(null);
+  };
+
+  const handleEdit = (cliente) => {
+    // Redirect to edit page with client ID
+    window.location.href = `/clientes/edit/${cliente.id}`;
+  };
+
   const filteredClientes = clientes.filter(cliente => 
     cliente.nombre.toLowerCase().includes(searchTerm.toLowerCase()) ||
     cliente.direccion.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   return (
-    <div className="container-fluid py-4">
-      <div className="row justify-content-center">
-        <div className="col-lg-12">
-          <div className="card shadow-lg">
-            <div className="card-body">
-              <h1 className="text-center mb-4">
-                <span className="badge bg-primary bg-gradient rounded-pill p-2 me-2">
-                  📋
-                </span>
-                Listado de Clientes
-              </h1>
+    <div className="clientes-list-container">
+      <h1>Listado de Clientes</h1>
+      
+      <div className="search-box">
+        <input
+          type="text"
+          placeholder="🔍 Buscar por nombre o dirección..."
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+        />
+      </div>
 
-              {error && (
-                <div className="alert alert-danger d-flex align-items-center" role="alert">
-                  <i className="bi bi-exclamation-circle-fill me-2"></i>
-                  {error}
-                </div>
-              )}
+      {error && <div className="error-message">{error}</div>}
 
-              {loading ? (
-                <div className="text-center py-5">
-                  <div className="spinner-border text-primary" role="status">
-                    <span className="visually-hidden">Cargando...</span>
-                  </div>
-                  <p className="mt-3 text-muted">Cargando clientes...</p>
-                </div>
-              ) : clientes.length === 0 ? (
-                <div className="text-center py-5">
-                  <i className="bi bi-people fs-1 text-muted mb-3"></i>
-                  <p className="text-muted">No hay clientes registrados</p>
-                  <button className="btn btn-primary" onClick={fetchClientes}>
-                    Refrescar
-                  </button>
-                </div>
-              ) : (
-                <>
-                  <div className="mb-4">
-                    <input
-                      type="text"
-                      className="form-control form-control-lg"
-                      placeholder="🔍 Buscar por nombre o dirección..."
-                      value={searchTerm}
-                      onChange={(e) => setSearchTerm(e.target.value)}
-                    />
-                  </div>
-
-                  <div className="table-responsive">
-                    <table className="table table-hover table-striped align-middle">
-                      <thead className="table-dark">
-                        <tr>
-                          <th scope="col">#</th>
-                          <th scope="col">Nombre</th>
-                          <th scope="col">Dirección</th>
-                          <th scope="col">Edad</th>
-                          <th scope="col">Fecha Creación</th>
-                          <th scope="col">Acciones</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {filteredClientes.map((cliente) => (
-                          <tr key={cliente.id}>
-                            <td className="fw-bold">{cliente.id}</td>
-                            <td>{cliente.nombre}</td>
-                            <td>{cliente.direccion}</td>
-                            <td>{cliente.edad}</td>
-                            <td className="text-muted">{new Date(cliente.fechaCreacion).toLocaleDateString()}</td>
-                            <td>
-                              <button
-                                className="btn btn-danger btn-sm"
-                                onClick={() => handleDelete(cliente.id)}
-                                title="Eliminar cliente"
-                              >
-                                <i className="bi bi-trash"></i>
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-
-                  <div className="alert alert-info mt-3" role="alert">
-                    Mostrando <strong>{filteredClientes.length}</strong> de{' '}
-                    <strong>{clientes.length}</strong> clientes
-                  </div>
-                </>
-              )}
-            </div>
+      {loading ? (
+        <div className="loading">
+          <div className="loading-spinner"></div>
+          <p>Cargando clientes...</p>
+        </div>
+      ) : clientes.length === 0 ? (
+        <div className="empty-state">
+          <p>No hay clientes registrados</p>
+        </div>
+      ) : (
+        <div className="clientes-table">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Dirección</th>
+                <th>Edad</th>
+                <th>Fecha Creación</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredClientes.map((cliente) => (
+                <tr key={cliente.id}>
+                  <td>{cliente.id}</td>
+                  <td>{cliente.nombre}</td>
+                  <td>{cliente.direccion}</td>
+                  <td>{cliente.edad}</td>
+                  <td>{cliente.fechaCreacion}</td>
+                  <td className="actions-cell">
+                    <button
+                      className="edit-btn"
+                      onClick={() => handleEdit(cliente)}
+                      title="Editar cliente"
+                    >
+                      ✏️
+                    </button>
+                    <button
+                      className="delete-btn"
+                      onClick={() => confirmDelete(cliente.id)}
+                      title="Eliminar cliente"
+                    >
+                      {deleteId === cliente.id ? '❌' : '🗑️'}
+                    </button>
+                    {deleteId === cliente.id && (
+                      <button
+                        className="cancel-btn"
+                        onClick={cancelDelete}
+                        title="Cancelar eliminación"
+                      >
+                        ⚠️
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div className="table-info">
+            Mostrando {filteredClientes.length} de {clientes.length} clientes
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
