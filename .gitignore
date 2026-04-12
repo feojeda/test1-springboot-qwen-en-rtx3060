@@ -1,0 +1,68 @@
+# Build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.jar.original
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.settings/
+.project
+.classpath
+.settings org.eclipse.jdt.core.prefs
+
+# OS
+.DS_Store
+Thumbs.db
+.DS_Store*
+
+# Environment files
+.env
+.env.local
+.env.*.local
+*.env
+.env.*.local
+
+# Node modules (if frontend exists)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+.eslintcache
+*.log
+
+# Maven
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Security
+*.key
+*.crt
+*.pem
+secrets/
+
+# Testing
+build/
+test-results/
+surefire-reports/

@@ -1,38 +1,32 @@
-import React, { useState } from 'react';
-import { hello } from './services/api';
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import Sidebar from './components/layout/Sidebar';
+import HomePage from './components/pages/HomePage';
+import ClientsPage from './components/pages/ClientsPage';
+import CreateClientPage from './components/pages/CreateClientPage';
+import ListClientsPage from './components/pages/ListClientsPage';
+import EditClientPage from './components/pages/EditClientPage';
+import APIPage from './components/pages/APIPage';
 import './App.css';
 
 function App() {
-  const [result, setResult] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-
-  const handleClick = async () => {
-    setLoading(true);
-    setError('');
-    try {
-      const data = await hello();
-      setResult(data);
-    } catch (err) {
-      setError(`Error: ${err.message}`);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <div className="app-container">
-      <div className="card">
-        <h1>Spring Boot API</h1>
-        <button className="button" onClick={handleClick} disabled={loading}>
-          {loading ? 'Cargando...' : 'Obtener Respuesta'}
-        </button>
-        
-        {error && <p className="error">{error}</p>}
-        
-        {result && <p className="response">{result}</p>}
+    <Router>
+      <div className="app-container">
+        <Sidebar />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/clientes" element={<Navigate to="/clientes/create" replace />} />
+            <Route path="/clientes/create" element={<CreateClientPage />} />
+            <Route path="/clientes/list" element={<ListClientsPage />} />
+            <Route path="/clientes/edit" element={<Navigate to="/clientes/list" replace />} />
+            <Route path="/clientes/edit/:id" element={<EditClientPage />} />
+            <Route path="/api-docs" element={<APIPage />} />
+          </Routes>
+        </main>
       </div>
-    </div>
+    </Router>
   );
 }
 
