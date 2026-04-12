@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { API_CONFIG } from '../config/api';
 
 function ClientesList() {
   const [clientes, setClientes] = useState([]);
@@ -14,7 +15,7 @@ function ClientesList() {
   const fetchClientes = async () => {
     try {
       setLoading(true);
-      const response = await fetch('http://localhost:8080/api/clientes');
+      const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.clientes.list}`);
       if (response.ok) {
         const data = await response.json();
         setClientes(data);
@@ -23,7 +24,7 @@ function ClientesList() {
         throw new Error('Error al cargar clientes');
       }
     } catch (err) {
-      setError(`❌ Error: ${err.message}`);
+      setError('Ocurrió un error al cargar los clientes');
     } finally {
       setLoading(false);
     }
@@ -31,7 +32,7 @@ function ClientesList() {
 
   const handleDelete = async (id) => {
     try {
-      const response = await fetch(`http://localhost:8080/api/clientes/${id}`, {
+      const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.clientes.delete(id)}`, {
         method: 'DELETE'
       });
       
@@ -44,7 +45,7 @@ function ClientesList() {
         throw new Error('Error al eliminar cliente');
       }
     } catch (err) {
-      setError(`❌ Error al eliminar: ${err.message}`);
+      setError('Ocurrió un error al eliminar el cliente');
     }
   };
 
@@ -57,8 +58,7 @@ function ClientesList() {
   };
 
   const handleEdit = (cliente) => {
-    // Redirect to edit page with client ID
-    window.location.href = `/clientes/edit/${cliente.id}`;
+    navigate(`/clientes/edit/${cliente.id}`);
   };
 
   const filteredClientes = clientes.filter(cliente => 
@@ -115,14 +115,12 @@ function ClientesList() {
                     <button
                       className="edit-btn"
                       onClick={() => handleEdit(cliente)}
-                      title="Editar cliente"
                     >
                       ✏️
                     </button>
                     <button
                       className="delete-btn"
                       onClick={() => confirmDelete(cliente.id)}
-                      title="Eliminar cliente"
                     >
                       {deleteId === cliente.id ? '❌' : '🗑️'}
                     </button>
@@ -130,7 +128,6 @@ function ClientesList() {
                       <button
                         className="cancel-btn"
                         onClick={cancelDelete}
-                        title="Cancelar eliminación"
                       >
                         ⚠️
                       </button>

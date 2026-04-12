@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
+import { API_CONFIG } from '../../config/api';
 
 function EditClientPage() {
   const { id } = useParams();
@@ -13,7 +14,6 @@ function EditClientPage() {
   
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [updatingId, setUpdatingId] = useState(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
 
@@ -26,7 +26,7 @@ function EditClientPage() {
   const fetchCliente = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`http://localhost:8080/api/clientes/${id}`);
+      const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.clientes.getById(id)}`);
       if (response.ok) {
         const data = await response.json();
         setCliente({
@@ -39,7 +39,7 @@ function EditClientPage() {
         throw new Error('Cliente no encontrado');
       }
     } catch (err) {
-      setError(`❌ Error: ${err.message}`);
+      setError('Ocurrió un error al cargar los datos');
     } finally {
       setLoading(false);
     }
@@ -60,7 +60,7 @@ function EditClientPage() {
     setSuccess('');
 
     try {
-      const response = await fetch(`http://localhost:8080/api/clientes/${id}`, {
+      const response = await fetch(`${API_CONFIG.baseUrl}${API_CONFIG.endpoints.clientes.update(id)}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json'
@@ -73,22 +73,22 @@ function EditClientPage() {
       });
 
       if (response.ok) {
-        setSuccess('✅ Cliente actualizado exitosamente');
+        setSuccess('Cliente actualizado exitosamente');
         setTimeout(() => {
-          navigate(`/clientes/list`);
+          navigate('/clientes/list');
         }, 1500);
       } else {
         throw new Error('Error al actualizar cliente');
       }
     } catch (err) {
-      setError(`❌ Error: ${err.message}`);
+      setError('Ocurrió un error al actualizar los datos');
     } finally {
       setSaving(false);
     }
   };
 
   const handleCancel = () => {
-    navigate(`/clientes/list`);
+    navigate('/clientes/list');
   };
 
   if (!id) {
@@ -214,5 +214,3 @@ function EditClientPage() {
 }
 
 export default EditClientPage;
-EOF
-echo "EditClientPage.jsx created"

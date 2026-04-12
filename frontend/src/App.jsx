@@ -20,6 +20,7 @@ function App() {
             <Route path="/clientes" element={<Navigate to="/clientes/create" replace />} />
             <Route path="/clientes/create" element={<CreateClientPage />} />
             <Route path="/clientes/list" element={<ListClientsPage />} />
+            <Route path="/clientes/edit" element={<Navigate to="/clientes/list" replace />} />
             <Route path="/clientes/edit/:id" element={<EditClientPage />} />
             <Route path="/api-docs" element={<APIPage />} />
           </Routes>
